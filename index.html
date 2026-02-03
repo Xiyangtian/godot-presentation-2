@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godot 4.4 课件系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <nav class="sidebar">
+            <div class="nav-header">
+                <h2>课程导航</h2>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#lesson1" class="nav-link active" data-lesson="1">
+                        <span class="lesson-number">L1</span>
+                        <span class="lesson-title">Godot 4.4 课程介绍</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#lesson2" class="nav-link" data-lesson="2">
+                        <span class="lesson-number">L2</span>
+                        <span class="lesson-title">CharacterBody3D节点与脚本编程复习</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#lesson3" class="nav-link" data-lesson="3">
+                        <span class="lesson-number">L3</span>
+                        <span class="lesson-title">预留课程3</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#lesson4" class="nav-link" data-lesson="4">
+                        <span class="lesson-number">L4</span>
+                        <span class="lesson-title">预留课程4</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#lesson5" class="nav-link" data-lesson="5">
+                        <span class="lesson-number">L5</span>
+                        <span class="lesson-title">预留课程5</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <span id="current-lesson">L1. Godot 4.4 课程介绍</span>
+                    <span id="current-page">1 / 1</span>
+                </div>
+                <div class="controls">
+                    <button id="prev-btn" class="control-btn">← 上一页</button>
+                    <button id="next-btn" class="control-btn">下一页 →</button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div id="lesson1" class="lesson-content active">
+                    <div class="page active" data-page="1">
+                        <h1>Godot 4.4 3D 游戏制作课程介绍</h1>
+                        <div class="content-block">
+                            <h2>PPT制作说明</h2>
+                            <h3>分页标注规则</h3>
+                            <p>本大纲使用特殊的分页标注系统，帮助PPT制作者确定每部分内容的展示方式：</p>
+                            <ul>
+                                <li><strong>（章节号.页码，一次性）</strong>：表示该部分内容可以在一页中完整展示，不需要分页</li>
+                                <li><strong>（章节号.页码，逐条）</strong>：表示该部分内容需要逐步展示，一条一条地出现</li>
+                                <li><strong>（章节号.页码.子页码，逐条）</strong>：精确控制展示顺序，z表示该页内容的显示顺序</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lesson2" class="lesson-content">
+                    <div class="page active" data-page="1">
+                        <h1>L2. CharacterBody3D节点与脚本编程复习</h1>
+                        <div class="content-block">
+                            <h2>PPT制作说明</h2>
+                            <h3>分页标注规则</h3>
+                            <p>本大纲使用特殊的分页标注系统，帮助PPT制作者确定每部分内容的展示方式：</p>
+                            <ul>
+                                <li><strong>（章节号.页码，一次性）</strong>：表示该部分内容可以在一页中完整展示，不需要分页</li>
+                                <li><strong>（章节号.页码，逐条）</strong>：表示该部分内容需要逐步展示，一条一条地出现</li>
+                                <li><strong>（章节号.页码.子页码，逐条）</strong>：精确控制展示顺序，z表示该页内容的显示顺序</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lesson3" class="lesson-content">
+                    <div class="page active" data-page="1">
+                        <h1>L3. 预留课程3</h1>
+                        <div class="content-block">
+                            <p>此课程页面预留，待添加内容。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lesson4" class="lesson-content">
+                    <div class="page active" data-page="1">
+                        <h1>L4. 预留课程4</h1>
+                        <div class="content-block">
+                            <p>此课程页面预留，待添加内容。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lesson5" class="lesson-content">
+                    <div class="page active" data-page="1">
+                        <h1>L5. 预留课程5</h1>
+                        <div class="content-block">
+                            <p>此课程页面预留，待添加内容。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="keyboard-help">
+                <div class="help-title">键盘快捷键</div>
+                <div class="help-items">
+                    <span>→ / PageDown: 下一页</span>
+                    <span>← / PageUp: 上一页</span>
+                    <span>空格: 逐步显示</span>
+                    <span>Home: 首页</span>
+                    <span>End: 末页</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="courseData.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // 页面加载完成后初始化课程内容
+        document.addEventListener('DOMContentLoaded', function() {
+            ContentLoader.loadAllLessons();
+            // 重新初始化课件系统以加载新内容
+            setTimeout(() => {
+                window.coursePlayer = new CoursePlayer();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

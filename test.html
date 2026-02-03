@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试逐条显示</title>
+    <style>
+        .step-content {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .step-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-content.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>测试逐条显示功能</h1>
+    <div id="test-content">
+        <h2>1. Godot引擎介绍</h2>
+        <h3>Godot的特点</h3>
+        <ul>
+            <li class="step-content visible"><strong>轻量级</strong>：下载包仅几十MB，启动速度快</li>
+            <li class="step-content hidden"><strong>节点树系统</strong>：直观的场景组织方式</li>
+            <li class="step-content hidden"><strong>GDScript语言</strong>：类似Python，易于学习</li>
+            <li class="step-content hidden"><strong>可视化编辑</strong>：强大的Inspector面板和场景编辑器</li>
+            <li class="step-content hidden"><strong>跨平台</strong>：一次开发，多平台运行</li>
+        </ul>
+    </div>
+    
+    <p>按空格键测试逐条显示</p>
+    <p>当前显示第 <span id="current-step">1</span> 条，共 <span id="total-steps">5</span> 条</p>
+
+    <script>
+        let currentStep = 0;
+        const stepContents = document.querySelectorAll('.step-content');
+        const currentStepSpan = document.getElementById('current-step');
+        
+        function showNextStep() {
+            if (currentStep < stepContents.length - 1) {
+                // 隐藏当前步骤
+                stepContents[currentStep].classList.remove('visible');
+                stepContents[currentStep].classList.add('hidden');
+                
+                // 显示下一步骤
+                currentStep++;
+                stepContents[currentStep].classList.add('visible');
+                stepContents[currentStep].classList.remove('hidden');
+                
+                currentStepSpan.textContent = currentStep + 1;
+                
+                return true;
+            }
+            return false;
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                showNextStep();
+            }
+        });
+    </script>
+</body>
+</html>
